@@ -73,10 +73,10 @@ app.patch("/employees/:id/toggle-active", async (req, res) => {
         if(!employee){
             return res.status(404).json({message: "Employee not found"});
         }
-        const updatedEmployee = await db("employee").where({id: req.params.id}).update({
-            ACTIVE: !employee.ACTIVE,
-        });
-        res.json({ ...employee, ACTIVE: !employee.ACTIVE });
+        const active = !(employee.active ?? employee.ACTIVE);
+        await db("employee").where({ id: req.params.id }).update({ active });
+        const updatedEmployee = await db("employee").where({ id: req.params.id }).first();
+        res.json(updatedEmployee);
     }
     catch(error){
         res.status(500).json({error:error.message});
