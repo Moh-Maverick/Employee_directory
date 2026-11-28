@@ -67,8 +67,6 @@ app.post("/employees", async (req,res) => {
 
 
 
-//patch employee toggle active status
-
 app.patch("/employees/:id/toggle-active", async (req, res) => {
     try {
         const employee = await db("employee").where ({id: req.params.id}).first();
@@ -85,7 +83,6 @@ app.patch("/employees/:id/toggle-active", async (req, res) => {
     }
 });
 
-// delete employee by id
 
 app.delete("/employees/:id", async (req, res) => {
     try {
@@ -101,13 +98,6 @@ app.delete("/employees/:id", async (req, res) => {
 });
 
 
-
-
-
-
-
-
-// UPDATE a task
 app.put("/api/tasks/:id", async (req, res) => {
   try {
     const { title, description, status } = req.body;
@@ -128,23 +118,6 @@ app.put("/api/tasks/:id", async (req, res) => {
     const updatedTask = await db("tasks").where({ id }).first();
 
     res.json(updatedTask);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-// DELETE a task
-app.delete("/api/tasks/:id", async (req, res) => {
-  try {
-    const deleted = await db("tasks")
-      .where({ id: req.params.id })
-      .delete();
-
-    if (!deleted) {
-      return res.status(404).json({ message: "Task not found" });
-    }
-
-    res.json({ message: "Task deleted successfully" });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
